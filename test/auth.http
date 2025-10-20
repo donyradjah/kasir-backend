@@ -1,0 +1,2 @@
+### LOGIN
+POST http://localhost:9098/api/auth/login
