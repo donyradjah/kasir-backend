@@ -1,20 +1,23 @@
 package password_helper
 
-import "golang.org/x/crypto/bcrypt"
+import (
+	"fmt"
 
-// HashPassword mengenkripsi password menggunakan bcrypt
+	"golang.org/x/crypto/bcrypt"
+)
+
+var key = "my_secret_key"
+
 func HashPassword(password string) (string, error) {
-	// Cost adalah faktor kecepatan, nilai default 10
-	// Semakin tinggi nilainya, semakin aman tapi lebih lambat
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	hash, err := bcrypt.GenerateFromPassword([]byte(key+password), bcrypt.DefaultCost)
+
 	if err != nil {
-		return "", err
+		return "", fmt.Errorf("failed to hash password: %w", err)
 	}
-	return string(hashedPassword), nil
+
+	return string(hash), nil
 }
 
-// CheckPassword membandingkan password dengan hash
-func CheckPassword(password, hash string) bool {
-	err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password))
-	return err == nil
+func VerifyPassword(hashedPassword, password string) bool {
+	return bcrypt.CompareHashAndPassword([]byte(hashedPassword), []byte(key+password)) == nil
 }

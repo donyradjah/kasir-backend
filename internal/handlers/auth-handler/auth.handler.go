@@ -1,26 +1,14 @@
-package handlers
+package auth_handler
 
 import (
-	"database/sql"
 	"log"
 
 	"github.com/donyradjah/kasir-backend/internal/dto"
 	"github.com/donyradjah/kasir-backend/internal/middleware"
-	"github.com/donyradjah/kasir-backend/internal/repository"
 	"github.com/donyradjah/kasir-backend/internal/request/auth-request"
 	password_helper "github.com/donyradjah/kasir-backend/pkg/helper/password-helper"
 	"github.com/gofiber/fiber/v2"
 )
-
-type AuthHandler struct {
-	penggunaRepo repository.PenggunaRepository
-}
-
-func NewAuthHandler(db *sql.DB) *AuthHandler {
-	return &AuthHandler{
-		penggunaRepo: repository.NewPenggunaRepository(db),
-	}
-}
 
 func (h *AuthHandler) Login(c *fiber.Ctx) error {
 	ctx := c.Context()
@@ -58,7 +46,7 @@ func (h *AuthHandler) Login(c *fiber.Ctx) error {
 		})
 	}
 
-	check := password_helper.CheckPassword(req.Password, pengguna.KataSandi)
+	check := password_helper.VerifyPassword(pengguna.KataSandi, req.Password)
 	if !check {
 		return c.Status(401).JSON(fiber.Map{
 			"success": false,

@@ -3,23 +3,26 @@ package routes
 import (
 	"database/sql"
 
-	"github.com/donyradjah/kasir-backend/internal/handlers"
+	"github.com/donyradjah/kasir-backend/internal/handlers/auth-handler"
+	"github.com/donyradjah/kasir-backend/internal/handlers/kategori-handler"
+	pengguna_handler "github.com/donyradjah/kasir-backend/internal/handlers/pengguna-handler"
 	"github.com/donyradjah/kasir-backend/internal/middleware"
 	"github.com/gofiber/fiber/v2"
 )
 
 var (
-	authHandler *handlers.AuthHandler
+	authHandler *auth_handler.AuthHandler
 
-	penggunaHandler *handlers.PenggunaHandler
+	kategoriHandler *kategori_handler.KategoriHandler
+	penggunaHandler *pengguna_handler.PenggunaHandler
 )
 
 func SetupRoutes(app *fiber.App, db *sql.DB) {
 
 	// Initialize handlers
-	authHandler = handlers.NewAuthHandler(db)
-
-	penggunaHandler = handlers.NewPenggunaHandler(db)
+	authHandler = auth_handler.NewAuthHandler(db)
+	kategoriHandler = kategori_handler.NewKategoriHandler(db)
+	penggunaHandler = pengguna_handler.NewPenggunaHandler(db)
 
 	// API version group
 	api := app.Group("/api/v1")
@@ -33,10 +36,13 @@ func SetupRoutes(app *fiber.App, db *sql.DB) {
 
 	// Auth routes (public)
 	authRoutes(api)
+
 	// ============================================================
 	// PROTECTED ROUTES
 	// ============================================================
 	protectedAuthRoutes(api)
+
+	// Admin routes
 	adminRoutes(api)
 
 }
@@ -66,6 +72,7 @@ func protectedAuthRoutes(api fiber.Router) {
 func adminRoutes(api fiber.Router) {
 	admin := api.Group("/admin")
 	admin.Use(middleware.JWTMiddleware())
+	admin.Use(middleware.RoleMiddleware("admin"))
 
 	// Pengguna routes
 	admin.Post("/pengguna", penggunaHandler.GetAll)
@@ -76,4 +83,10 @@ func adminRoutes(api fiber.Router) {
 	admin.Delete("/pengguna/delete", penggunaHandler.Delete)
 	admin.Post("/pengguna/reset-password", penggunaHandler.ResetPassword)
 
+	// Kategori routes
+	admin.Post("/kategori", kategoriHandler.GetAll)
+	admin.Post("/kategori/detail", kategoriHandler.GetByID)
+	admin.Post("/kategori/create", kategoriHandler.Create)
+	admin.Put("/kategori/update", kategoriHandler.Update)
+	admin.Delete("/kategori/delete", kategoriHandler.Delete)
 }

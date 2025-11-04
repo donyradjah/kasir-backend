@@ -11,6 +11,7 @@ import (
 	"github.com/donyradjah/kasir-backend/internal/config"
 	"github.com/donyradjah/kasir-backend/internal/database"
 	"github.com/donyradjah/kasir-backend/internal/routes"
+	route_helper "github.com/donyradjah/kasir-backend/pkg/helper/route-helper"
 	"github.com/gofiber/fiber/v2"
 
 	"github.com/gofiber/fiber/v2/middleware/cors"
@@ -62,21 +63,15 @@ func main() {
 
 // printRoutes - Print all registered routes
 func printRoutes(app *fiber.App) {
-	log.Println("╔════════════════════════════════════════════════════════════════╗")
-	log.Println("║           📋 REGISTERED ROUTES                                  ║")
-	log.Println("╚════════════════════════════════════════════════════════════════╝")
+	log.Println("╔════════════════════════════════════════════════════╗")
+	log.Println("║              📋 REGISTERED ROUTES                   ║")
+	log.Println("╚════════════════════════════════════════════════════╝")
 
-	for _, route := range app.Stack() {
-		for _, r := range route {
-			if r.Method == fiber.MethodPost || r.Method == fiber.MethodPut || r.Method == fiber.MethodDelete {
-				log.Println("🚩", r.Method, r.Path, r.Name)
-			}
-		}
-	}
+	route_helper.PrintRoutes(app)
 
-	log.Println("╔════════════════════════════════════════════════════════════════╗")
-	log.Println("║           🚀 Server is ready                                    ║")
-	log.Println("╚════════════════════════════════════════════════════════════════╝")
+	log.Println("╔════════════════════════════════════════════════════╗")
+	log.Println("║               🚀 Server is ready                    ║")
+	log.Println("╚════════════════════════════════════════════════════╝")
 }
 
 // setupMiddlewares - Setup global middlewares
@@ -120,7 +115,7 @@ func startServer(app *fiber.App, cfg *config.Config) {
 		log.Printf("✅ Server is running on http://localhost%s", cfg.ServerPort)
 		log.Printf("📊 Environment: %s", cfg.AppEnv)
 		log.Println("🎯 Press Ctrl+C to stop the server")
-		log.Println("================================================")
+		log.Println("======================================================")
 
 		if err := app.Listen(cfg.ServerPort); err != nil {
 			log.Fatalf("❌ Failed to start server: %v", err)
@@ -147,7 +142,7 @@ func startServer(app *fiber.App, cfg *config.Config) {
 // printBanner - Print ASCII banner
 func printBanner() {
 	banner := `
-================================================
+======================================================
    _  __          _        ____             _                  _ 
   | |/ /__ _ ___ (_)_ __  | __ )  __ _  ___| | _____ _ __   __| |
   | ' // _' / __|| | '__| |  _ \ / _' |/ __| |/ / _ \ '_ \ / _' |
@@ -156,7 +151,7 @@ func printBanner() {
                                                                   
   Point of Sale System - Backend API
   Version: 1.0.0
-================================================
+======================================================
 `
 	fmt.Println(banner)
 }
