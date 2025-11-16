@@ -16,7 +16,7 @@ import (
 // @Accept json
 // @Param request body request.UpdatePenggunaRequest true "User data"
 // @Success 200 {object} models.Pengguna
-// @Router /pengguna/{id} [put]
+// @Router /pengguna/update [put]
 func (h *PenggunaHandler) Update(c *fiber.Ctx) error {
 	ctx := c.Context()
 

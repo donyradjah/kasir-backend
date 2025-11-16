@@ -54,6 +54,7 @@ func (h *KategoriHandler) GetAll(c *fiber.Ctx) error {
 
 	return c.Status(fiber.StatusOK).JSON(fiber.Map{
 		"success": true,
+		"message": "Kategori berhasil diambil",
 		"data":    kategoriList,
 	})
 }

@@ -1,0 +1,85 @@
+.
+├── cmd
+│   └── api
+│       └── main.go
+├── generate-project-structure.sh
+├── go.mod
+├── go.sum
+├── internal
+│   ├── config
+│   │   └── config.go
+│   ├── database
+│   │   └── connection.go
+│   ├── dto
+│   │   └── dto.go
+│   ├── handlers
+│   │   ├── auth-handler
+│   │   │   ├── aa-init.go
+│   │   │   └── auth.handler.go
+│   │   ├── kategori-handler
+│   │   │   ├── aa-init.go
+│   │   │   ├── kategori-create.go
+│   │   │   ├── kategori-delete.go
+│   │   │   ├── kategori-get-all.go
+│   │   │   ├── kategori-get-by-id.go
+│   │   │   └── kategori-update.go
+│   │   └── pengguna-handler
+│   │       ├── aa-init.go
+│   │       ├── pengguna-change-password.go
+│   │       ├── pengguna-create.go
+│   │       ├── pengguna-delete.go
+│   │       ├── pengguna-get-all.go
+│   │       ├── pengguna-get-by-id.go
+│   │       ├── pengguna-reset-password.go
+│   │       └── pengguna-update.go
+│   ├── middleware
+│   │   └── auth.go
+│   ├── models
+│   │   ├── kategori.model.go
+│   │   └── pengguna.model.go
+│   ├── repository
+│   │   ├── kategori-repository
+│   │   │   ├── aa-init.go
+│   │   │   ├── kategori-create.go
+│   │   │   ├── kategori-delete.go
+│   │   │   ├── kategori-find-all.go
+│   │   │   ├── kategori-find-by-id.go
+│   │   │   └── kategori-update.go
+│   │   └── pengguna-repository
+│   │       ├── aa-init.go
+│   │       ├── pengguna-create.go
+│   │       ├── pengguna-delete.go
+│   │       ├── pengguna-find-all.go
+│   │       ├── pengguna-find-by-id.go
+│   │       ├── pengguna-find-by-username.go
+│   │       ├── pengguna-get-all.go
+│   │       ├── pengguna-update-password.go
+│   │       └── pengguna-update.go
+│   ├── request
+│   │   ├── auth-request
+│   │   │   └── auth.request.go
+│   │   ├── kategori-request
+│   │   │   └── kategori.request.go
+│   │   └── pengguna-request
+│   │       └── pangguna.request.go
+│   └── routes
+│       └── routes.go
+├── pkg
+│   ├── helper
+│   │   ├── password-helper
+│   │   │   └── password.go
+│   │   └── route-helper
+│   │       └── route.go
+│   └── sqltype
+│       └── null-type.go
+├── project_structure.txt
+├── scripts
+│   ├── migrations-12-10-2025.sql
+│   └── migrations-20-10-2025.sql
+├── test
+│   └── auth.http
+└── tmp
+    ├── build-errors.log
+    └── main
+
+29 directories, 54 files

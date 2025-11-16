@@ -55,6 +55,7 @@ func (h *PenggunaHandler) GetAll(c *fiber.Ctx) error {
 
 	return c.Status(200).JSON(fiber.Map{
 		"success": true,
+		"message": "Berhasil mengambil data pengguna",
 		"data":    penggunaList,
 	})
 }

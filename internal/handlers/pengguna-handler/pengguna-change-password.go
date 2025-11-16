@@ -2,7 +2,6 @@ package pengguna_handler
 
 import (
 	"log"
-	"reflect"
 
 	"github.com/donyradjah/kasir-backend/internal/dto"
 	"github.com/donyradjah/kasir-backend/internal/middleware"
@@ -18,7 +17,7 @@ import (
 // @Accept json
 // @Param request body request.ChangePasswordRequest true "Password data"
 // @Success 200 {object} fiber.Map
-// @Router /pengguna/{id}/password [patch]
+// @Router /pengguna/{id}/update-password [patch]
 func (h *PenggunaHandler) ChangePassword(c *fiber.Ctx) error {
 	ctx := c.Context()
 
@@ -30,8 +29,6 @@ func (h *PenggunaHandler) ChangePassword(c *fiber.Ctx) error {
 			"message": "Invalid request payload",
 		})
 	}
-
-	log.Println("Type of b:", reflect.TypeOf(c.Locals("user_id")))
 
 	peran := c.Locals("peran").(string)
 	if peran != middleware.KasirRole {
@@ -65,7 +62,7 @@ func (h *PenggunaHandler) ChangePassword(c *fiber.Ctx) error {
 	}
 
 	// Periksa kata sandi lama
-	if !password_helper.VerifyPassword(req.KataSandiLama, pengguna.KataSandi) {
+	if !password_helper.VerifyPassword(pengguna.KataSandi, req.KataSandiLama) {
 		return c.Status(400).JSON(fiber.Map{
 			"success": false,
 			"message": "Kata sandi lama tidak sesuai",

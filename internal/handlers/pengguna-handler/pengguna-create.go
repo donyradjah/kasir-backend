@@ -17,7 +17,7 @@ import (
 // @Accept json
 // @Param request body request.CreatePenggunaRequest true "User data"
 // @Success 201 {object} models.Pengguna
-// @Router /pengguna [post]
+// @Router /pengguna/create [post]
 func (h *PenggunaHandler) Create(c *fiber.Ctx) error {
 	ctx := c.Context()
 

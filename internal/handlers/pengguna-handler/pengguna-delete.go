@@ -14,7 +14,7 @@ import (
 // @Tags Pengguna
 // @Param request body request.DeletePenggunaRequest true "User data"
 // @Success 200 {object} fiber.Map
-// @Router /pengguna/{id} [delete]
+// @Router /pengguna/delete [delete]
 func (h *PenggunaHandler) Delete(c *fiber.Ctx) error {
 	ctx := c.Context()
 

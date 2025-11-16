@@ -8,14 +8,14 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-// GetByID - POST /api/v1//pengguna/detail
+// GetByID - POST /api/v1/pengguna/detail
 // @Summary Get user by ID
 // @Description Ambil detail pengguna berdasarkan ID
 // @Tags Pengguna
 // @Accept json
 // @Param request body request.GetPenggunaByIDRequest true "User data"
 // @Success 200 {object} models.Pengguna
-// @Router /pengguna/{id} [get]
+// @Router /pengguna/detail [post]
 func (h *PenggunaHandler) GetByID(c *fiber.Ctx) error {
 	ctx := c.Context()
 

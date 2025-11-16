@@ -5,11 +5,19 @@ import (
 
 	"github.com/donyradjah/kasir-backend/internal/dto"
 	"github.com/donyradjah/kasir-backend/internal/middleware"
-	"github.com/donyradjah/kasir-backend/internal/request/auth-request"
+	auth_request "github.com/donyradjah/kasir-backend/internal/request/auth-request"
 	password_helper "github.com/donyradjah/kasir-backend/pkg/helper/password-helper"
 	"github.com/gofiber/fiber/v2"
 )
 
+// Login - POST /auth/login
+// @Summary User login
+// @Description Authenticate user and return JWT token
+// @Tags Auth
+// @Accept json
+// @Param req body auth_request.LoginPayload true "Login Payload"
+// @Success 200 {object} fiber.Map
+// @Router /auth/login [post]
 func (h *AuthHandler) Login(c *fiber.Ctx) error {
 	ctx := c.Context()
 

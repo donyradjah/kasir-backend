@@ -10,13 +10,13 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-// ResetPassword - POST /api/v1/pengguna/:id/reset-password
+// ResetPassword - POST /api/v1/pengguna/reset-password
 // @Summary Reset user password
 // @Description Atur ulang kata sandi pengguna ke nilai default
 // @Tags Pengguna
 // @Param request body request.ResetPasswordRequest true "User data"
 // @Success 200 {object} fiber.Map
-// @Router /pengguna/{id}/reset-password [post]
+// @Router /pengguna/reset-password [post]
 func (h *PenggunaHandler) ResetPassword(c *fiber.Ctx) error {
 	ctx := c.Context()
 

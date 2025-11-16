@@ -6,6 +6,7 @@ import (
 	"github.com/donyradjah/kasir-backend/internal/handlers/auth-handler"
 	"github.com/donyradjah/kasir-backend/internal/handlers/kategori-handler"
 	pengguna_handler "github.com/donyradjah/kasir-backend/internal/handlers/pengguna-handler"
+	satuan_handler "github.com/donyradjah/kasir-backend/internal/handlers/satuan-handler"
 	"github.com/donyradjah/kasir-backend/internal/middleware"
 	"github.com/gofiber/fiber/v2"
 )
@@ -15,6 +16,7 @@ var (
 
 	kategoriHandler *kategori_handler.KategoriHandler
 	penggunaHandler *pengguna_handler.PenggunaHandler
+	satuanHandler   *satuan_handler.SatuanHandler
 )
 
 func SetupRoutes(app *fiber.App, db *sql.DB) {
@@ -23,6 +25,7 @@ func SetupRoutes(app *fiber.App, db *sql.DB) {
 	authHandler = auth_handler.NewAuthHandler(db)
 	kategoriHandler = kategori_handler.NewKategoriHandler(db)
 	penggunaHandler = pengguna_handler.NewPenggunaHandler(db)
+	satuanHandler = satuan_handler.NewSatuanHandler(db)
 
 	// API version group
 	api := app.Group("/api/v1")
@@ -74,6 +77,13 @@ func adminRoutes(api fiber.Router) {
 	admin.Use(middleware.JWTMiddleware())
 	admin.Use(middleware.RoleMiddleware("admin"))
 
+	// Kategori routes
+	admin.Post("/kategori", kategoriHandler.GetAll)
+	admin.Post("/kategori/detail", kategoriHandler.GetByID)
+	admin.Post("/kategori/create", kategoriHandler.Create)
+	admin.Put("/kategori/update", kategoriHandler.Update)
+	admin.Delete("/kategori/delete", kategoriHandler.Delete)
+
 	// Pengguna routes
 	admin.Post("/pengguna", penggunaHandler.GetAll)
 	admin.Post("/pengguna/detail", penggunaHandler.GetByID)
@@ -83,10 +93,12 @@ func adminRoutes(api fiber.Router) {
 	admin.Delete("/pengguna/delete", penggunaHandler.Delete)
 	admin.Post("/pengguna/reset-password", penggunaHandler.ResetPassword)
 
-	// Kategori routes
-	admin.Post("/kategori", kategoriHandler.GetAll)
-	admin.Post("/kategori/detail", kategoriHandler.GetByID)
-	admin.Post("/kategori/create", kategoriHandler.Create)
-	admin.Put("/kategori/update", kategoriHandler.Update)
-	admin.Delete("/kategori/delete", kategoriHandler.Delete)
+	// Produk routes
+
+	// Satuan routes
+	admin.Post("/satuan", satuanHandler.GetAll)
+	admin.Post("/satuan/detail", satuanHandler.GetByID)
+	admin.Post("/satuan/create", satuanHandler.Create)
+	admin.Put("/satuan/update", satuanHandler.Update)
+	admin.Delete("/satuan/delete", satuanHandler.Delete)
 }
