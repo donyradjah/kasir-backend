@@ -18,6 +18,9 @@ type Produk struct {
 	Aktif          int       `json:"aktif"`
 	DibuatPada     time.Time `json:"dibuat_pada"`
 	DiperbaruiPada time.Time `json:"diperbarui_pada"`
+
+	Kategori    *Kategori `json:"kategori,omitempty"`
+	SatuanDasar *Satuan   `json:"satuan_dasar,omitempty"`
 }
 
 type ProdukSql struct {

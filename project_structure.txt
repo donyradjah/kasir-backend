@@ -1,7 +1,10 @@
 .
+├── Makefile
 ├── cmd
+│   ├── Dockerfile
 │   └── api
 │       └── main.go
+├── docker-compose.yaml
 ├── generate-project-structure.sh
 ├── go.mod
 ├── go.sum
@@ -15,7 +18,7 @@
 │   ├── handlers
 │   │   ├── auth-handler
 │   │   │   ├── aa-init.go
-│   │   │   └── auth.handler.go
+│   │   │   └── auth-login.go
 │   │   ├── kategori-handler
 │   │   │   ├── aa-init.go
 │   │   │   ├── kategori-create.go
@@ -23,20 +26,32 @@
 │   │   │   ├── kategori-get-all.go
 │   │   │   ├── kategori-get-by-id.go
 │   │   │   └── kategori-update.go
-│   │   └── pengguna-handler
+│   │   ├── pengguna-handler
+│   │   │   ├── aa-init.go
+│   │   │   ├── pengguna-change-password.go
+│   │   │   ├── pengguna-create.go
+│   │   │   ├── pengguna-delete.go
+│   │   │   ├── pengguna-get-all.go
+│   │   │   ├── pengguna-get-by-id.go
+│   │   │   ├── pengguna-reset-password.go
+│   │   │   └── pengguna-update.go
+│   │   ├── produk-handler
+│   │   │   ├── aa-init.go
+│   │   │   └── produk-create.go
+│   │   └── satuan-handler
 │   │       ├── aa-init.go
-│   │       ├── pengguna-change-password.go
-│   │       ├── pengguna-create.go
-│   │       ├── pengguna-delete.go
-│   │       ├── pengguna-get-all.go
-│   │       ├── pengguna-get-by-id.go
-│   │       ├── pengguna-reset-password.go
-│   │       └── pengguna-update.go
+│   │       ├── satuan-create.go
+│   │       ├── satuan-delete.go
+│   │       ├── satuan-get-all.go
+│   │       ├── satuan-get-by-id.go
+│   │       └── satuan-update.go
 │   ├── middleware
 │   │   └── auth.go
 │   ├── models
 │   │   ├── kategori.model.go
-│   │   └── pengguna.model.go
+│   │   ├── pengguna.model.go
+│   │   ├── produk.model.go
+│   │   └── satuan.model.go
 │   ├── repository
 │   │   ├── kategori-repository
 │   │   │   ├── aa-init.go
@@ -45,25 +60,43 @@
 │   │   │   ├── kategori-find-all.go
 │   │   │   ├── kategori-find-by-id.go
 │   │   │   └── kategori-update.go
-│   │   └── pengguna-repository
+│   │   ├── pengguna-repository
+│   │   │   ├── aa-init.go
+│   │   │   ├── pengguna-create.go
+│   │   │   ├── pengguna-delete.go
+│   │   │   ├── pengguna-find-all.go
+│   │   │   ├── pengguna-find-by-id.go
+│   │   │   ├── pengguna-find-by-username.go
+│   │   │   ├── pengguna-get-all.go
+│   │   │   ├── pengguna-update-password.go
+│   │   │   └── pengguna-update.go
+│   │   ├── produk-repository
+│   │   │   ├── aa-init.go
+│   │   │   ├── produk-create-produk-baru.go
+│   │   │   ├── produk-find-all.go
+│   │   │   └── produk-find-by-id.go
+│   │   └── satuan-repository
 │   │       ├── aa-init.go
-│   │       ├── pengguna-create.go
-│   │       ├── pengguna-delete.go
-│   │       ├── pengguna-find-all.go
-│   │       ├── pengguna-find-by-id.go
-│   │       ├── pengguna-find-by-username.go
-│   │       ├── pengguna-get-all.go
-│   │       ├── pengguna-update-password.go
-│   │       └── pengguna-update.go
+│   │       ├── satuan-create.go
+│   │       ├── satuan-delete.go
+│   │       ├── satuan-find-all.go
+│   │       ├── satuan-find-by-id.go
+│   │       ├── satuan-get-all.go
+│   │       └── satuan-update.go
 │   ├── request
 │   │   ├── auth-request
 │   │   │   └── auth.request.go
 │   │   ├── kategori-request
 │   │   │   └── kategori.request.go
-│   │   └── pengguna-request
-│   │       └── pangguna.request.go
+│   │   ├── pengguna-request
+│   │   │   └── pangguna.request.go
+│   │   ├── produk-request
+│   │   │   └── produk.request.go
+│   │   └── satuan-request
+│   │       └── satuan.request.go
 │   └── routes
 │       └── routes.go
+├── open-kasir.sh
 ├── pkg
 │   ├── helper
 │   │   ├── password-helper
@@ -82,4 +115,4 @@
     ├── build-errors.log
     └── main
 
-29 directories, 54 files
+35 directories, 81 files

@@ -31,3 +31,17 @@ go.work.sum
  .idea/
  .vscode/
 /.idea/data_source_mapping.xml
+/.idea/.gitignore
+/.idea/copilot.data.migration.agent.xml
+/.idea/copilot.data.migration.ask.xml
+/.idea/copilot.data.migration.ask2agent.xml
+/.idea/copilot.data.migration.edit.xml
+/.idea/dataSources.xml
+/.idea/kasir-backend.iml
+/.idea/modules.xml
+/.idea/sqldialects.xml
+/.idea/vcs.xml
+/tmp/build-errors.log
+/tmp/main
+/.air.toml
+/go.sum

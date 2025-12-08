@@ -1,5 +1,12 @@
 package produk_request
 
+// GetAllProdukRequest - Request untuk mendapatkan semua produk
+type GetAllProdukRequest struct {
+	Limit int `json:"limit" validate:"omitempty,min=1,max=100"`
+	Page  int `json:"page" validate:"omitempty,min=1"`
+}
+
+// CreateProdukBaruRequest - Request untuk membuat produk baru
 type CreateProdukBaruRequest struct {
 	KodeProduk        string `json:"kode_produk" validate:"required,min=1,max=50"`
 	NamaProduk        string `json:"nama_produk" validate:"required,min=3,max=100"`

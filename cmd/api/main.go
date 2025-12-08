@@ -11,6 +11,7 @@ import (
 	"github.com/donyradjah/kasir-backend/internal/config"
 	"github.com/donyradjah/kasir-backend/internal/database"
 	"github.com/donyradjah/kasir-backend/internal/routes"
+	password_helper "github.com/donyradjah/kasir-backend/pkg/helper/password-helper"
 	route_helper "github.com/donyradjah/kasir-backend/pkg/helper/route-helper"
 	"github.com/gofiber/fiber/v2"
 
@@ -109,6 +110,13 @@ func startServer(app *fiber.App, cfg *config.Config) {
 	// Channel to listen for interrupt signals
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, os.Interrupt, syscall.SIGTERM)
+
+	passDefault, err := password_helper.HashPassword("Password123!")
+	if err != nil {
+		log.Printf("❌ Failed to hash default password: %v", err)
+	} else {
+		log.Printf("🔐 Default admin password hash: %s", passDefault)
+	}
 
 	// Start server in goroutine
 	go func() {
